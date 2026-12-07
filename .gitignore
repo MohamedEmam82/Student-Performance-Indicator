@@ -4,7 +4,7 @@ __pycache__/
 *$py.class
 
 
-.artifacts/
+artifacts
 
 # C extensions
 *.so
