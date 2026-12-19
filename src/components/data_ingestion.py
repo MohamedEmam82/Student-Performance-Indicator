@@ -3,6 +3,7 @@ import sys
 
 from src.exception import CustomException
 from src.logger import logging
+from src.components.data_transformation import DataTransformationConfig, DataTrasnformation
 
 import pandas as pd
 
@@ -12,6 +13,17 @@ from dataclasses import dataclass
 
 # The code defines a data ingestion component for a machine learning project. 
 # It includes a configuration class `DataIngestionConfig` that specifies file paths for training, testing, and raw data.
+# The @dataclass decorator in your script is used to make the DataIngestionConfig class easier to define and work with. 
+# It automatically generates some special methods for the class, especially the __init__() constructor.
+''' 
+### Manually defining the DataIngestionConfig class without using @dataclass decorator
+
+class DataIngestionConfig:
+    def __init__(self):
+        self.train_data_path = os.path.join("artifacts", "train.csv")
+        self.test_data_path = os.path.join("artifacts", "test.csv")
+        self.raw_data_path = os.path.join("artifacts", "data.csv")
+'''
 @dataclass
 class DataIngestionConfig:
     train_data_path:str = os.path.join("artifacts", "train.csv")
@@ -65,3 +77,8 @@ class DataIngestion:
 if __name__ == "__main__":
     dataIngestion_obj = DataIngestion()
     dataIngestion_obj.initiate_data_ingestion()
+
+    DataTrasnformation_obj = DataTrasnformation()
+    DataTrasnformation_obj.initiate_data_transformation(
+        train_path=dataIngestion_obj.ingestion_config.train_data_path,
+        test_path=dataIngestion_obj.ingestion_config.test_data_path)
